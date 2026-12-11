@@ -13,7 +13,17 @@ Il s'ajoute **à côté** du mod Wathe officiel, sans le remplacer, et ne contie
 Avant de commencer : le modpack **Harpy Express 1.4.1** doit être installé dans le **Modrinth App**, et
 **Minecraft doit être fermé**.
 
-### Windows
+### Windows — le plus simple : double-clic
+1. Téléchargez **[install.cmd](https://github.com/noeklk/patched-murder/releases/latest/download/install.cmd)**.
+2. **Double-cliquez** dessus. Une fenêtre s'ouvre, installe le correctif, puis attend que vous appuyiez sur une touche.
+   - Si **« Windows a protégé votre ordinateur »** s'affiche, cliquez sur **Informations complémentaires**, puis sur
+     **Exécuter quand même**. Le fichier ne fait que lancer la commande PowerShell ci-dessous : vous pouvez l'ouvrir
+     avec le Bloc-notes pour vérifier.
+   - Si votre navigateur prévient que le fichier « peut être dangereux », choisissez **Conserver**.
+
+Pour désinstaller : **[uninstall.cmd](https://github.com/noeklk/patched-murder/releases/latest/download/uninstall.cmd)**.
+
+### Windows — en ligne de commande
 1. Appuyez sur **Windows + R**, tapez **`powershell`**, puis **Entrée**.
 2. Copiez-collez cette ligne, puis **Entrée** :
 ```powershell
