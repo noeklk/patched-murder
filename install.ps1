@@ -5,6 +5,8 @@ $Uninstall = ($env:MCMURDER_UNINSTALL -eq '1')
 $env:MCMURDER_UNINSTALL = $null
 
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell 5.1 on older systems does not enable TLS 1.2 by default (required by GitHub).
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 $Repo     = 'noeklk/patched-murder'
 $JarName  = 'mcmurder-tweaks.jar'
 $JarUrl   = "https://github.com/$Repo/releases/latest/download/$JarName"
