@@ -1,0 +1,9 @@
+build/
+.gradle/
+run/
+*.iml
+.idea/
+out/
+# never commit Wathe itself or modified copies of it (All Rights Reserved)
+wathe-*.jar
+*.zip

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "mcmurder_tweaks",
+  "version": "${version}",
+  "name": "mc-murder tweaks for Wathe",
+  "description": "Unofficial add-on for Wathe (The Last Voyage of the Harpy Express): killer shop shown as a grid so it never runs off the screen, and rounds can start with 5 players. Contains no Wathe code.",
+  "authors": ["noeklk"],
+  "contact": { "sources": "https://github.com/noeklk/patched-murder" },
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["mcmurder_tweaks.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "wathe": "*"
+  }
+}
