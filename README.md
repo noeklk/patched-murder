@@ -8,10 +8,13 @@ Petit mod **non officiel** à ajouter au modpack *The Last Voyage of the Harpy E
 
 Il s'ajoute **à côté** du mod Wathe officiel, sans le remplacer, et ne contient aucun code de Wathe.
 
+📋 **Liste complète des correctifs, historique et futurs correctifs : [PATCHES.md](PATCHES.md).**
+
 ## ⚡ Installation en une commande
 
-Avant de commencer : le modpack **Harpy Express 1.4.1** doit être installé dans le **Modrinth App**, et
-**Minecraft doit être fermé**.
+Avant de commencer : le modpack **Harpy Express 1.4.1** doit être installé dans le **Modrinth App** ou dans un
+profil **Lunar Client** (mod Wathe compris), et **Minecraft doit être fermé**. L'installateur est pour **Windows**
+uniquement.
 
 ### Windows — le plus simple : double-clic
 1. Téléchargez **[install.cmd](https://github.com/noeklk/patched-murder/releases/latest/download/install.cmd)**.
@@ -30,35 +33,33 @@ Pour désinstaller : **[uninstall.cmd](https://github.com/noeklk/patched-murder/
 irm https://raw.githubusercontent.com/noeklk/patched-murder/main/install.ps1 | iex
 ```
 
-### macOS / Linux
-Ouvrez un **Terminal** et collez :
-```sh
-curl -fsSL https://raw.githubusercontent.com/noeklk/patched-murder/main/install.sh | sh
-```
-
-Le script trouve tout seul votre profil Harpy Express, télécharge le correctif, vérifie le fichier et le met dans le
-dossier `mods`. Relancez ensuite le jeu avec **Play**. Pour **mettre à jour** le correctif, relancez simplement la
-même commande.
+Le script trouve tout seul votre profil Harpy Express (Modrinth App ou Lunar Client), télécharge le correctif,
+vérifie le fichier et le met dans le dossier `mods`. Relancez ensuite le jeu (**Play** dans le Modrinth App,
+**Launch** dans Lunar Client). Pour **mettre à jour** le correctif, relancez simplement la même commande.
 
 ## ❌ Désinstaller
-- **Windows** :
-  ```powershell
-  $env:MCMURDER_UNINSTALL=1; irm https://raw.githubusercontent.com/noeklk/patched-murder/main/install.ps1 | iex
-  ```
-- **macOS / Linux** :
-  ```sh
-  curl -fsSL https://raw.githubusercontent.com/noeklk/patched-murder/main/install.sh | sh -s -- --uninstall
-  ```
+Double-cliquez sur **uninstall.cmd** (lien plus haut), ou dans PowerShell :
+```powershell
+$env:MCMURDER_UNINSTALL=1; irm https://raw.githubusercontent.com/noeklk/patched-murder/main/install.ps1 | iex
+```
 
 ## 🖐️ Installation à la main (si vous préférez)
 1. Téléchargez **`mcmurder-tweaks.jar`** depuis la page
    [Releases](https://github.com/noeklk/patched-murder/releases/latest).
 2. Modrinth App → **Library** → clic droit sur *The Last Voyage of the Harpy Express* → **Open folder** → dossier
    **`mods`**.
+   Lunar Client : onglet **Mods** du profil → bouton 📁 en haut.
 3. Mettez-y `mcmurder-tweaks.jar`. Gardez le fichier `wathe-1.4.1-1.21.1.jar` : il ne faut **pas** le supprimer.
 
 ## ❓ Problèmes
-- **« Aucun profil Harpy Express trouvé »** : installez d'abord le modpack dans le Modrinth App.
+- **« Aucun profil Harpy Express trouvé »** : installez d'abord le modpack dans le Modrinth App, ou ajoutez le mod
+  Wathe à votre profil Lunar Client. Si votre dossier `mods` est ailleurs (autre launcher, dossier personnalisé),
+  indiquez-le à la main dans PowerShell :
+  ```powershell
+  $env:MCMURDER_MODS_DIR='C:\chemin\vers\mods'; irm https://raw.githubusercontent.com/noeklk/patched-murder/main/install.ps1 | iex
+  ```
+- **Lunar Client : le correctif n'apparaît pas** : ouvrez l'onglet **Mods** du profil et vérifiez que
+  `mcmurder-tweaks` est **Enabled**.
 - **« le mod Wathe officiel manque »** : dans le Modrinth App, faites un clic droit sur le profil, puis **Repair**.
 - **Windows bloque le script** : la commande `irm … | iex` ne change aucun réglage. Si votre antivirus la bloque,
   utilisez l'installation à la main.

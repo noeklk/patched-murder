@@ -1,6 +1,7 @@
-# mcmurder-tweaks installer for Windows (Modrinth App).
+# mcmurder-tweaks installer for Windows (Modrinth App and Lunar Client).
 # Install / update:  irm https://raw.githubusercontent.com/noeklk/patched-murder/main/install.ps1 | iex
 # Uninstall:         $env:MCMURDER_UNINSTALL=1; irm https://raw.githubusercontent.com/noeklk/patched-murder/main/install.ps1 | iex
+# Other launcher / custom folder: $env:MCMURDER_MODS_DIR='C:\path\to\mods'; irm ... | iex
 $Uninstall = ($env:MCMURDER_UNINSTALL -eq '1')
 $env:MCMURDER_UNINSTALL = $null
 
@@ -17,14 +18,34 @@ function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 Say ''
 Say '=== Harpy Express - correctif mcmurder-tweaks ===' 'Yellow'
 
-# Modrinth App profile folders (new and old app names)
-$roots = @((Join-Path (Join-Path $env:APPDATA 'ModrinthApp') 'profiles'), (Join-Path (Join-Path $env:APPDATA 'com.modrinth.theseus') 'profiles')) | Where-Object { Test-Path $_ }
-$profiles = foreach ($r in $roots) {
-    Get-ChildItem -Path $r -Directory | Where-Object { Get-ChildItem -Path (Join-Path $_.FullName 'mods') -Filter 'wathe-*.jar' -ErrorAction SilentlyContinue }
+# Collect every mods folder that holds the Wathe jar.
+$modsDirs = @()
+if ($env:MCMURDER_MODS_DIR) {
+    # Manual override: trust the given folder.
+    if (-not (Test-Path -LiteralPath $env:MCMURDER_MODS_DIR -PathType Container)) { Say "Dossier introuvable : $env:MCMURDER_MODS_DIR" 'Red'; return }
+    $modsDirs = @((Resolve-Path -LiteralPath $env:MCMURDER_MODS_DIR).Path)
+} else {
+    # Modrinth App: <root>\<profile>\mods (new and old app names)
+    $roots = @((Join-Path (Join-Path $env:APPDATA 'ModrinthApp') 'profiles'), (Join-Path (Join-Path $env:APPDATA 'com.modrinth.theseus') 'profiles')) | Where-Object { Test-Path $_ }
+    foreach ($r in $roots) {
+        Get-ChildItem -Path $r -Directory | ForEach-Object {
+            $m = Join-Path $_.FullName 'mods'
+            if (Get-ChildItem -Path $m -Filter 'wathe-*.jar' -ErrorAction SilentlyContinue) { $modsDirs += $m }
+        }
+    }
+    # Lunar Client: the mods folder layout depends on the profile (e.g. profiles\<name>\<version>\mods\fabric-<mc>),
+    # so search the whole Lunar folder for a Wathe jar inside a mods folder.
+    $lunar = @((Join-Path $env:USERPROFILE '.lunarclient'), (Join-Path $env:APPDATA '.lunarclient')) | Where-Object { Test-Path $_ }
+    foreach ($l in $lunar) {
+        Get-ChildItem -Path $l -Recurse -Depth 8 -File -Force -Filter 'wathe-*.jar' -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -like '*\mods\*' } | ForEach-Object { $modsDirs += $_.DirectoryName }
+    }
 }
-if (-not $profiles) {
-    Say "Aucun profil Harpy Express trouve dans le Modrinth App." 'Red'
+$modsDirs = @($modsDirs | Sort-Object -Unique)
+if (-not $modsDirs) {
+    Say "Aucun profil Harpy Express trouve (Modrinth App ou Lunar Client)." 'Red'
     Say "Installez d'abord le modpack 'The Last Voyage of the Harpy Express' 1.4.1, puis relancez cette commande." 'Red'
+    Say "Autre launcher : `$env:MCMURDER_MODS_DIR='C:\chemin\vers\mods'; puis relancez la commande." 'Red'
     return
 }
 
@@ -42,10 +63,9 @@ if (-not $Uninstall) {
     Say 'Fichier verifie (SHA-256 OK).' 'Green'
 }
 
-foreach ($p in $profiles) {
-    $mods = Join-Path $p.FullName 'mods'
+foreach ($mods in $modsDirs) {
     Say ''
-    Say "Profil : $($p.Name)" 'Cyan'
+    Say "Dossier : $mods" 'Cyan'
     Get-ChildItem -Path $mods -Filter 'mcmurder-tweaks*.jar' -ErrorAction SilentlyContinue | ForEach-Object {
         Remove-Item $_.FullName -Force; Say "  ancien correctif supprime : $($_.Name)"
     }
@@ -54,12 +74,12 @@ foreach ($p in $profiles) {
     foreach ($o in $old) { Remove-Item $o.FullName -Force; Say "  ancienne version modifiee de Wathe supprimee : $($o.Name)" }
     $official = Get-ChildItem -Path $mods -Filter 'wathe-*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike '*+mcmurder*' }
     if (-not $official) {
-        Say "  ATTENTION : le mod Wathe officiel manque. Dans le Modrinth App : clic droit sur le profil > Repair." 'Red'
+        Say "  ATTENTION : le mod Wathe officiel manque dans ce dossier (Modrinth App : clic droit sur le profil > Repair)." 'Red'
     }
     if ($Uninstall) { Say '  Correctif desinstalle.' 'Green'; continue }
     Copy-Item $tmp (Join-Path $mods $JarName) -Force
-    Say "  Correctif installe : mods\$JarName" 'Green'
+    Say "  Correctif installe : $mods\$JarName" 'Green'
 }
 if ($tmp) { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
 Say ''
-Say 'Termine ! Relancez le jeu depuis le Modrinth App (Play).' 'Yellow'
+Say 'Termine ! Relancez le jeu (Modrinth App : Play ; Lunar Client : Launch).' 'Yellow'
