@@ -4,7 +4,7 @@ Mod **non officiel** pour le modpack *The Last Voyage of the Harpy Express* **1.
 mod Wathe officiel (sans le remplacer) et ne contient aucun code de Wathe.
 
 **Installation (Windows, Modrinth App ou Lunar Client), Minecraft fermé :** téléchargez
-[install.cmd](https://github.com/noeklk/patched-murder/releases/latest/download/install.cmd) et double-cliquez dessus.
+[patch-daro-murder.cmd](https://github.com/noeklk/patched-murder/releases/latest/download/patch-daro-murder.cmd) et double-cliquez dessus.
 Relancez-le à chaque nouveau correctif. Désinstaller :
 [uninstall.cmd](https://github.com/noeklk/patched-murder/releases/latest/download/uninstall.cmd).
 
